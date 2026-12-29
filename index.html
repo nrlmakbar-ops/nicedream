@@ -1,31 +1,57 @@
 <!DOCTYPE html><html><head><meta name=viewport content="width=device-width,initial-scale=1"><style>
-*{margin:0;font-family:sans-serif}body{min-height:100vh;overflow:hidden;text-align:center;color:#fff;background:linear-gradient(135deg,#15153f,#4b276d,#a24b7c);padding:6vh 16px;box-sizing:border-box}
-#c{position:fixed;inset:0;z-index:0}
+*{margin:0;font-family:sans-serif;box-sizing:border-box}
+body{min-height:100vh;overflow:hidden;text-align:center;color:#fff;padding:5vh 16px;background:linear-gradient(135deg,#15153f,#4b276d,#a24b7c,#15153f);background-size:300% 300%;animation:bg 12s infinite}
+@keyframes bg{50%{background-position:100% 50%}}
+.star{position:fixed;width:3px;height:3px;background:#fff;border-radius:50%;box-shadow:0 0 9px #fff;animation:tw 1.4s infinite alternate;z-index:0}
+@keyframes tw{to{opacity:.2;transform:scale(.5)}}
+.shoot{position:fixed;top:70px;right:-130px;width:110px;height:3px;background:linear-gradient(90deg,#fff,transparent);border-radius:99px;animation:sh 5s infinite;z-index:0}
+@keyframes sh{0%,72%{transform:translate(0,0) rotate(-28deg);opacity:0}78%{opacity:1}100%{transform:translate(-115vw,55vh) rotate(-28deg);opacity:0}}
 #moon,#b,#p,#k{position:relative;z-index:2}
-#moon{font-size:80px;filter:drop-shadow(0 0 26px #ffe98a);animation:g 3s infinite}@keyframes g{50%{transform:translateY(-13px) rotate(-5deg)}}
-#b{font-size:19px;font-weight:bold;color:#5b2a6e;background:#ffd9ec;border:3px dashed #fff;padding:15px 25px;border-radius:99px;margin:16px;box-shadow:0 0 28px #ff9ecb;animation:l 1s infinite}@keyframes l{50%{transform:translateY(-9px)}}
-#k{display:none;margin:auto;max-width:460px;background:#ffffff24;border:2px dashed #fff;padding:32px 24px;border-radius:34px;backdrop-filter:blur(7px);box-shadow:0 0 42px #ff9ecbaa}
-#t{font-size:22px;font-weight:bold;line-height:1.75;min-height:170px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 7px;text-shadow:0 0 14px #ffb7d9;transition:.45s}
-#t.x{opacity:0;transform:scale(.82);filter:blur(9px)}.w{opacity:0;animation:a .7s forwards}@keyframes a{0%{transform:translateY(20px) scale(.5);filter:blur(5px)}70%{transform:translateY(-4px) scale(1.1)}100%{opacity:1}}
-.u,.burst{position:fixed;pointer-events:none;z-index:1}.u{bottom:-40px;opacity:.85;animation:n linear forwards}.burst{z-index:3;animation:burst 1s forwards}
+#moon{animation:g 2.4s infinite}
+@keyframes g{50%{transform:translateY(-11px) rotate(-2deg)}}
+.pentol{width:185px;filter:drop-shadow(0 0 24px rgba(255,158,203,.9))}
+#b{font-size:19px;font-weight:bold;color:#5b2a6e;background:#ffd9ec;border:3px dashed #fff;padding:15px 25px;border-radius:99px;margin:14px;box-shadow:0 0 28px #ff9ecb;animation:l 1s infinite}
+@keyframes l{50%{transform:translateY(-9px)}}
+#k{display:none;margin:auto;max-width:460px;background:rgba(255,255,255,.16);border:2px dashed #fff;padding:30px 24px;border-radius:34px;box-shadow:0 0 42px rgba(255,158,203,.75);animation:glow 2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 62px rgba(255,158,203,1)}}
+#t{font-size:22px;font-weight:bold;line-height:1.75;min-height:165px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 7px;text-shadow:0 0 14px #ffb7d9;transition:.45s}
+#t.x{opacity:0;transform:scale(.82);filter:blur(9px)}
+.w{opacity:0;animation:a .7s forwards}
+@keyframes a{0%{transform:translateY(20px) scale(.5)}70%{transform:translateY(-4px) scale(1.1)}100%{opacity:1}}
+.u,.burst{position:fixed;pointer-events:none;z-index:1}
+.u{bottom:-40px;animation:n linear forwards}
+.burst{z-index:3;animation:burst 1s forwards}
 @keyframes n{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) scale(1.5);opacity:0}}
-</style></head><body><canvas id=c></canvas><audio id=m src="https://feeldreams.github.io/rightnow.mp3" loop></audio>
-<div id=moon>🌙🐰</div><button id=b>sentuh di sini ya ✨</button><p id=p><b>ada pesan buat Sri Ardila</b></p>
-<div id=k><p id=t></p><p style="margin-top:14px;font-size:13px"><b>klik lagi pelan-pelan 🍓</b></p></div>
+</style></head><body>
+<div class=shoot></div>
+<audio id=m src="https://feeldreams.github.io/rightnow.mp3" loop></audio>
+
+<div id=moon>
+<svg class=pentol viewBox="0 0 200 185">
+<ellipse cx=100 cy=88 rx=72 ry=66 fill=#fff stroke=#222 stroke-width=5/>
+<ellipse cx=38 cy=148 rx=25 ry=18 fill=#fff stroke=#222 stroke-width=5/>
+<ellipse cx=162 cy=148 rx=25 ry=18 fill=#fff stroke=#222 stroke-width=5/>
+<circle cx=72 cy=82 r=7 fill=#222/><circle cx=128 cy=82 r=7 fill=#222/>
+<circle cx=75 cy=79 r=2.5 fill=#fff/><circle cx=131 cy=79 r=2.5 fill=#fff/>
+<path d="M88 104 Q100 116 112 104" fill=none stroke=#222 stroke-width=5 stroke-linecap=round/>
+<ellipse cx=52 cy=103 rx=13 ry=8 fill=#ffb7d9/><ellipse cx=148 cy=103 rx=13 ry=8 fill=#ffb7d9/>
+<path d="M100 142 C82 122 58 136 68 154 C76 168 100 180 100 180 C100 180 124 168 132 154 C142 136 118 122 100 142Z" fill=#ff6fae stroke=#fff stroke-width=4/>
+<text x=148 y=42 font-size=30>💤</text>
+</svg>
+</div>
+
+<button id=b>sentuh di sini ya ✨</button>
+<p id=p><b>ada pesan buat Sri Ardila</b></p>
+<div id=k><p id=t></p><p style="margin-top:14px;font-size:13px"><b>klik lagi pelan-pelan 💗</b></p></div>
+
 <script>
-var P="Selamat tidur, Sri Ardila 🌙|Malam ini, istirahatkan hatimu.|Biar semua lelahmu pergi bersama gelap,|dan besok kamu bangun dengan senyum yang baru.|Semoga mimpimu tenang,|seperti doaku yang selalu menyebut namamu.|Aku tidak minta banyak,|cukup tetaplah di sini.|Jangan tinggalkan aku,|karena bersamamu, hari-hari terasa lebih berarti.|Selamat tidur 🐰✨|Sampai bertemu di pagi yang sama, dengan perasaan yang sama.".split("|"),n=0,q=0,x=c.getContext("2d"),S=[];
-c.width=innerWidth;c.height=innerHeight;
-for(var i=0;i<130;i++)S.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+.4,p:Math.random()*6});
-var shoot=null;setInterval(()=>shoot={x:c.width*.75,y:80,vx:-9,vy:5,l:1},3200);
-(function draw(){x.clearRect(0,0,c.width,c.height);S.forEach(s=>{s.p+=.04;x.globalAlpha=.45+Math.sin(s.p)*.45;x.fillStyle="#fff";x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});
-if(shoot){x.globalAlpha=shoot.l;x.strokeStyle="#fff";x.lineWidth=3;x.beginPath();x.moveTo(shoot.x,shoot.y);x.lineTo(shoot.x+90,shoot.y-50);x.stroke();shoot.x+=shoot.vx;shoot.y+=shoot.vy;shoot.l-=.02;if(shoot.l<=0)shoot=null}
-x.globalAlpha=1;requestAnimationFrame(draw)})();
-function L(){var a=document.createElement("div");a.className="u";a.textContent=["💗","🌸","⭐","✨"][Math.random()*4|0];a.style.cssText="left:"+Math.random()*94+"vw;font-size:"+(16+Math.random()*16)+"px;animation-duration:"+(4+Math.random()*3)+"s";document.body.append(a);setTimeout(()=>a.remove(),7200)}
+var P="Selamat tidur, Sri Ardila 🌙|Malam ini, istirahatkan hatimu.|Biar semua lelahmu pergi bersama gelap,|dan besok kamu bangun dengan senyum yang baru.|Semoga mimpimu tenang,|seperti doaku yang selalu menyebut namamu.|Aku tidak minta banyak,|cukup tetaplah di sini.|Jangan tinggalkan aku,|karena bersamamu, hari-hari terasa lebih berarti.|Selamat tidur 💗✨|Sampai bertemu di pagi yang sama, dengan perasaan yang sama.".split("|"),n=0,q=0;
+for(var i=0;i<90;i++){var s=document.createElement("div");s.className="star";s.style.left=Math.random()*100+"vw";s.style.top=Math.random()*100+"vh";s.style.animationDelay=Math.random()+"s";document.body.appendChild(s)}
+function L(){var a=document.createElement("div");a.className="u";a.textContent=["💗","🌸","⭐","✨"][Math.random()*4|0];a.style.left=Math.random()*94+"vw";a.style.fontSize=(16+Math.random()*16)+"px";a.style.animationDuration=(4+Math.random()*3)+"s";document.body.appendChild(a);setTimeout(function(){a.remove()},7200)}
 setInterval(L,520);
-function boom(e){for(var i=0;i<10;i++){var a=document.createElement("div");a.className="burst";a.textContent=["💗","✨","🌸"][i%3];a.style.cssText="left:"+e.clientX+"px;top:"+e.clientY+"px;font-size:18px;--x:"+(Math.random()*190-95)+"px;--y:"+(Math.random()*190-110)+"px";document.body.append(a);setTimeout(()=>a.remove(),1050)}}
-addEventListener("pointerdown",boom);
-function T(){t.innerHTML="";P[n].split(" ").forEach(function(w,i){var s=document.createElement("span");s.className="w";s.textContent=w;s.style.animationDelay=i*.1+"s";t.append(s)});setTimeout(()=>q=0,P[n].split(" ").length*100+400)}
-b.onclick=function(){m.play();b.style.display=p.style.display="none";k.style.display="block";q=1;T()};
-k.onclick=function(){if(q||n>=P.length-1)return;q=1;n++;t.classList.add("x");setTimeout(()=>{t.classList.remove("x");T()},450)};
+document.addEventListener("pointerdown",function(e){for(var i=0;i<10;i++){var a=document.createElement("div");a.className="burst";a.textContent=["💗","✨","🌸"][i%3];a.style.left=e.clientX+"px";a.style.top=e.clientY+"px";a.style.setProperty("--x",(Math.random()*190-95)+"px");a.style.setProperty("--y",(Math.random()*190-110)+"px");document.body.appendChild(a);setTimeout(function(el){return function(){el.remove()}}(a),1050)}});
+function T(){t.innerHTML="";P[n].split(" ").forEach(function(w,i){var s=document.createElement("span");s.className="w";s.textContent=w;s.style.animationDelay=(i*.1)+"s";t.appendChild(s)});setTimeout(function(){q=0},P[n].split(" ").length*100+400)}
+b.onclick=function(){m.play();b.style.display="none";p.style.display="none";k.style.display="block";q=1;T()};
+k.onclick=function(){if(q||n>=P.length-1)return;q=1;n++;t.classList.add("x");setTimeout(function(){t.classList.remove("x");T()},450)};
 </script></body></html>
